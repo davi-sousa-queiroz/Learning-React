@@ -1,6 +1,7 @@
 import './App.css'
 import { Heading } from './components/heading.jsx'
 import { Navbar } from './components/navbar.jsx'
+import { StatCard } from './components/statistics.jsx'
 
 const data = {
   name: "Davi",
@@ -21,6 +22,11 @@ export default function App() {
     <>
       <Navbar />
       <Heading quotes={quotes} data={data} />
+      <section className="stats-grid" aria-label="Dashboard statistics">
+        <StatCard className="green" title='Projects' amount="03" id='01' quote='Ideas turning into little things.'/>
+        <StatCard className="purple" title='Goals' amount="05" id='02' quote='Small steps, big possibilities.'/>
+        <StatCard className="orange" title='Ideas saved' amount="12" id='03' quote='Little sparks for your next big thing.'/>
+      </section>
     </>
   )
 }
