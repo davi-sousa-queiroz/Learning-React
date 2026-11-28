@@ -116,6 +116,11 @@ button {
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
+    transition: transform 0.2s ease-in;
+}
+
+.stat-card:hover {
+    transform: translateY(-0.75rem);
 }
 
 .stat-card .top {
