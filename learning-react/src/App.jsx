@@ -4,6 +4,8 @@ import { Navbar } from './components/navbar.jsx'
 import { StatCard } from './components/statistics.jsx'
 import { AboutMe } from './components/about-me.jsx'
 import { TodaysWins } from './components/todays-wins.jsx'
+import { OffTheClock } from './components/off-the-clock.jsx'
+import { Footer } from './components/footer.jsx'
 
 const data = {
   name: "Davi",
@@ -33,6 +35,8 @@ export default function App() {
         <AboutMe />
         <TodaysWins />
       </section>
+      <OffTheClock />
+      <Footer />
     </>
   )
 }

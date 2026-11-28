@@ -185,10 +185,10 @@ button {
 
 .about-card,
 .wins-card {
-    min-height: 29rem;
+    min-height: 24rem;
     background-color: #ffffff;
     border-radius: 1.25rem;
-    padding: 3.75rem;
+    padding: 2.25rem;
     box-sizing: border-box;
     text-align: left;
 }
@@ -204,7 +204,7 @@ button {
 .card-heading h2 {
     margin: 0;
     color: #252a28;
-    font-size: 2.5rem;
+    font-size: 1.75rem;
     font-weight: 600;
 }
 
@@ -212,20 +212,20 @@ button {
     background-color: #F0F1EB;
     padding: 0.5rem 0.75rem;
     border-radius: 0.5rem;
-    font-size: 0.95rem;
+    font-size: 0.75rem;
     font-weight: 600;
     white-space: nowrap;
 }
 
 .about-card h3 {
     margin: 2rem 0 1rem;
-    font-size: 2.4rem;
+    font-size: 2rem;
     font-weight: 600;
 }
 
 .about-description {
     color: #777d76;
-    font-size: 1.25rem;
+    font-size: 1.05rem;
     line-height: 1.7;
     padding-bottom: 1rem;
     border-bottom: 1px solid #e5e6df;
@@ -237,13 +237,13 @@ button {
 
 .eyebrow {
     color: #777d76;
-    font-size: 0.95rem;
+    font-size: 0.8rem;
     font-weight: 600;
 }
 
 .learning h4 {
     margin: 0 0 0.75rem;
-    font-size: 1.4rem;
+    font-size: 1.15rem;
     font-weight: 500;
 }
 
@@ -257,25 +257,25 @@ button {
 
 .learning p:last-child {
     color: #85877d;
-    font-size: 1.15rem;
+    font-size: 1rem;
 }
 
 .progress {
     color: #85877d;
-    font-size: 1.15rem;
+    font-size: 0.95rem;
     white-space: nowrap;
 }
 
 .wins-description {
     color: #85877d;
-    font-size: 1.25rem;
+    font-size: 1.05rem;
     margin: 1.5rem 0;
 }
 
 .task-list {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1rem;
 }
 
 .task {
@@ -290,12 +290,12 @@ button {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-width: 3rem;
-    height: 3rem;
+    min-width: 2.5rem;
+    height: 2.5rem;
     background-color: #F1F2EC;
     border-radius: 0.75rem;
     color: #777d76;
-    font-size: 1.05rem;
+    font-size: 0.9rem;
 }
 
 .task-info {
@@ -306,20 +306,20 @@ button {
 
 .task-info h4 {
     margin: 0 0 0.5rem;
-    font-size: 1.25rem;
+    font-size: 1rem;
     font-weight: 500;
 }
 
 .task-info p {
     margin: 0;
     color: #85877d;
-    font-size: 1.1rem;
+    font-size: 0.9rem;
 }
 
 .status {
-    padding: 0.6rem 0.9rem;
+    padding: 0.45rem 0.7rem;
     border-radius: 0.5rem;
-    font-size: 1.05rem;
+    font-size: 0.85rem;
     white-space: nowrap;
 }
 
@@ -336,6 +336,90 @@ button {
 .status.later {
     background-color: #F0F1EB;
     color: #777d76;
+}
+
+.hobbies-section {
+    margin-top: 3rem;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-heading h2 {
+    margin: 0;
+    color: #252a28;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.section-heading p {
+    margin: 0;
+    color: #85877d;
+    font-size: 1.1rem;
+}
+
+.hobbies-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.hobby-card {
+    min-height: 12rem;
+    padding: 1.75rem;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: transform 0.2s ease-in;
+}
+
+.hobby-card:hover {
+    transform: translateY(-0.35rem);
+}
+
+.hobby-category {
+    margin: 0 0 0.8rem;
+    color: #777d76;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.hobby-card h3 {
+    margin: 0 0 0.65rem;
+    color: #252a28;
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+.hobby-description {
+    margin: 0;
+    color: #85877d;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    padding-bottom: 0.5rem;
+    color: #85877d;
+    font-size: 0.85rem;
+}
+
+.footer p:last-child {
+    font-size: 0.75rem;
+    font-weight: 500;
 }
 
 @media (max-width: 640px) {
@@ -372,11 +456,11 @@ button {
 
     .about-card,
     .wins-card {
-        min-height: 25rem;
-        padding: 2rem;
+        min-height: 0;
+        padding: 1.5rem;
     }
 
     .card-heading h2 {
-        font-size: 1.8rem;
+        font-size: 1.5rem;
     }
 }
