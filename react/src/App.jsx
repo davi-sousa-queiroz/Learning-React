@@ -17,12 +17,20 @@ export default function App() {
 
     const [wrongGuesses, setWrongGuesses] = useState(0)
 
-    const [randomWord] = useState(() => 
+    const [randomWord, setRandomWord] = useState(() => 
         WORDS[Math.floor(Math.random() * WORDS.length)]
     );
 
     const [guessedLetters, setGuessedLetters] = useState([]);
     const [guessedLetter, setGuessedLetter] = useState('');
+
+    function playAgain() {
+        setWrongGuesses(0)
+        setRandomWord(() => 
+        WORDS[Math.floor(Math.random() * WORDS.length)])
+        setGuessedLetter([])
+        setGuessedLetters('')
+    }
 
     function handleSubmit(event) {
         event.preventDefault();
@@ -49,7 +57,7 @@ export default function App() {
         <form onSubmit={handleSubmit}>
             <div className="top">
                 <p>{wrongGuesses < 6 ? displayedWord : 'Game Over!'}</p>
-                {wrongGuesses < 6 ? <p>Wrong Guesses: {wrongGuesses}</p> : <button onClick={playAgain} type="submit" className="playAgain" >Play Again</button>}
+                {wrongGuesses < 6 ? <p>Wrong Guesses: {wrongGuesses}</p> : <button onClick={playAgain}  className="playAgain" >Play Again</button>}
             </div>
             <div className="bottom">
                 <input
