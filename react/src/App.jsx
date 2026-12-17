@@ -1,69 +1,53 @@
-import { useState } from "react"
+import { useState } from "react";
+
+const WORDS = [
+    "APPLE", "BANANA", "ORANGE", "GUITAR", "ROCKET", "PLANET", "PYTHON",
+    "JAVASCRIPT", "REACT", "COMPONENT", "KEYBOARD", "MONITOR", "HEADPHONES",
+    "COMPUTER", "INTERNET", "ELEPHANT", "GIRAFFE", "PENGUIN", "DOLPHIN",
+    "CROCODILE", "MOUNTAIN", "OCEAN", "DESERT", "FOREST", "VOLCANO",
+    "DIAMOND", "CRYSTAL", "SHADOW", "THUNDER", "LIGHTNING", "ASTRONAUT",
+    "GALAXY", "UNIVERSE", "SATELLITE", "TELESCOPE", "DRAGON", "CASTLE",
+    "WIZARD", "KNIGHT", "TREASURE", "ADVENTURE", "MYSTERY", "PUZZLE",
+    "CHALLENGE", "KNOWLEDGE", "DEVELOPER", "ALGORITHM", "DATABASE",
+    "FRAMEWORK", "PROGRAMMING"
+];
 
 export default function App() {
 
-    const words = [
-        "APPLE",
-        "BANANA",
-        "ORANGE",
-        "GUITAR",
-        "ROCKET",
-        "PLANET",
-        "PYTHON",
-        "JAVASCRIPT",
-        "REACT",
-        "COMPONENT",
-        "KEYBOARD",
-        "MONITOR",
-        "HEADPHONES",
-        "COMPUTER",
-        "INTERNET",
-        "ELEPHANT",
-        "GIRAFFE",
-        "PENGUIN",
-        "DOLPHIN",
-        "CROCODILE",
-        "MOUNTAIN",
-        "OCEAN",
-        "DESERT",
-        "FOREST",
-        "VOLCANO",
-        "DIAMOND",
-        "CRYSTAL",
-        "SHADOW",
-        "THUNDER",
-        "LIGHTNING",
-        "ASTRONAUT",
-        "GALAXY",
-        "UNIVERSE",
-        "SATELLITE",
-        "TELESCOPE",
-        "DRAGON",
-        "CASTLE",
-        "WIZARD",
-        "KNIGHT",
-        "TREASURE",
-        "ADVENTURE",
-        "MYSTERY",
-        "PUZZLE",
-        "CHALLENGE",
-        "KNOWLEDGE",
-        "DEVELOPER",
-        "ALGORITHM",
-        "DATABASE",
-        "FRAMEWORK",
-        "PROGRAMMING"
-    ]
+    const [randomWord] = useState(() => 
+        WORDS[Math.floor(Math.random() * WORDS.length)]
+    );
 
-    const randomWord = words[Math.floor(Math.random() * words.length)]
+    const [guessedLetters, setGuessedLetters] = useState([]);
+    const [guessedLetter, setGuessedLetter] = useState('');
 
-    const guessedLetters = ['a', 'b', 'c', 'd', 'e', 'i', 'o', 'u', 't']
+    function handleSubmit(event) {
+        event.preventDefault();
 
-    const displayedWord = randomWord.split('').map((letter) => guessedLetters.includes(letter.toLowerCase()) ? letter : '_').join(' ')
+        const cleanGuess = guessedLetter.trim().toLowerCase();
+
+        if (cleanGuess && !guessedLetters.includes(cleanGuess)) {
+            setGuessedLetters([...guessedLetters, cleanGuess]);
+        }
+
+        setGuessedLetter('');
+    }
+
+    const displayedWord = randomWord
+        .split('')
+        .map((letter) => guessedLetters.includes(letter.toLowerCase()) ? letter : '_')
+        .join(' ');
 
     return (
-        <>
+        <form onSubmit={handleSubmit}>
             <p>{displayedWord}</p>
-        </>
-    )
+            <input
+                value={guessedLetter}
+                onChange={(event) => setGuessedLetter(event.target.value)}
+                type="text"
+                maxLength={1}
+            />
+            <button type="submit">Submit</button>
+        </form>
+    );
 }
