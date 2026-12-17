@@ -1,4 +1,5 @@
 import { useState } from "react";
+import './App.css'
 
 const WORDS = [
     "APPLE", "BANANA", "ORANGE", "GUITAR", "ROCKET", "PLANET", "PYTHON",
@@ -13,6 +14,8 @@ const WORDS = [
 ];
 
 export default function App() {
+
+    const [wrongGuesses, setWrongGuesses] = useState(0)
 
     const [randomWord] = useState(() => 
         WORDS[Math.floor(Math.random() * WORDS.length)]
@@ -30,6 +33,10 @@ export default function App() {
             setGuessedLetters([...guessedLetters, cleanGuess]);
         }
 
+        if (!randomWord.includes(cleanGuess.toUpperCase()) && !guessedLetters.includes(cleanGuess)) {
+            setWrongGuesses(wrongGuesses + 1)
+        }
+
         setGuessedLetter('');
     }
 
@@ -40,14 +47,19 @@ export default function App() {
 
     return (
         <form onSubmit={handleSubmit}>
-            <p>{displayedWord}</p>
-            <input
-                value={guessedLetter}
-                onChange={(event) => setGuessedLetter(event.target.value)}
-                type="text"
-                maxLength={1}
-            />
-            <button type="submit">Submit</button>
+            <div className="top">
+                <p>{wrongGuesses < 6 ? displayedWord : 'Game Over!'}</p>
+                {wrongGuesses < 6 ? <p>Wrong Guesses: {wrongGuesses}</p> : <button onClick={playAgain} type="submit" className="playAgain" >Play Again</button>}
+            </div>
+            <div className="bottom">
+                <input
+                    value={guessedLetter}
+                    onChange={(event) => setGuessedLetter(event.target.value)}
+                    type="text"
+                    maxLength={1}
+                />
+                <button type="submit">Submit</button>
+            </div>
         </form>
     );
 }
