@@ -10,6 +10,28 @@ form {
     background: #fffefa;
 }
 
+.hangman {
+    display: block;
+    width: 10rem;
+    height: 11.25rem;
+    margin: 0 auto;
+    overflow: visible;
+}
+
+.gallows {
+    fill: none;
+    stroke: #77736a;
+    stroke-linecap: round;
+    stroke-width: 4;
+}
+
+.person {
+    fill: none;
+    stroke: #b4483f;
+    stroke-linecap: round;
+    stroke-width: 4;
+}
+
 .top {
     display: flex;
     flex-direction: column;

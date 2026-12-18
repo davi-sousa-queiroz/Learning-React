@@ -37,12 +37,15 @@ export default function App() {
 
         const cleanGuess = guessedLetter.trim().toLowerCase();
 
-        if (cleanGuess && !guessedLetters.includes(cleanGuess)) {
-            setGuessedLetters([...guessedLetters, cleanGuess]);
+        if (!/^[a-z]$/.test(cleanGuess) || guessedLetters.includes(cleanGuess)) {
+            setGuessedLetter('');
+            return;
         }
 
-        if (!randomWord.includes(cleanGuess.toUpperCase()) && !guessedLetters.includes(cleanGuess)) {
-            setWrongGuesses(wrongGuesses + 1)
+        setGuessedLetters([...guessedLetters, cleanGuess]);
+
+        if (!randomWord.includes(cleanGuess.toUpperCase())) {
+            setWrongGuesses(wrongGuesses + 1);
         }
 
         setGuessedLetter('');
@@ -57,6 +60,23 @@ export default function App() {
 
     return (
         <form onSubmit={handleSubmit}>
+            <svg
+                className="hangman"
+                viewBox="0 0 160 180"
+                role="img"
+                aria-label={`Hangman: ${wrongGuesses} of 6 incorrect guesses`}
+            >
+                <line className="gallows" x1="20" y1="165" x2="140" y2="165" />
+                <line className="gallows" x1="50" y1="165" x2="50" y2="15" />
+                <line className="gallows" x1="50" y1="15" x2="115" y2="15" />
+                <line className="gallows" x1="115" y1="15" x2="115" y2="35" />
+                {wrongGuesses >= 1 && <circle className="person" cx="115" cy="50" r="15" />}
+                {wrongGuesses >= 2 && <line className="person" x1="115" y1="65" x2="115" y2="110" />}
+                {wrongGuesses >= 3 && <line className="person" x1="115" y1="75" x2="95" y2="95" />}
+                {wrongGuesses >= 4 && <line className="person" x1="115" y1="75" x2="135" y2="95" />}
+                {wrongGuesses >= 5 && <line className="person" x1="115" y1="110" x2="95" y2="140" />}
+                {wrongGuesses >= 6 && <line className="person" x1="115" y1="110" x2="135" y2="140" />}
+            </svg>
             <div className="top">
                 <p>{hasWon ? 'You Win!' : wrongGuesses > 5 ? 'You Lose' : displayedWord}</p>
                 {wrongGuesses < 6 && <p>Wrong Guesses: {wrongGuesses}/6</p>}
