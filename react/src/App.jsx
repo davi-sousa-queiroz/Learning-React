@@ -28,8 +28,8 @@ export default function App() {
         setWrongGuesses(0)
         setRandomWord(() => 
         WORDS[Math.floor(Math.random() * WORDS.length)])
-        setGuessedLetter([])
-        setGuessedLetters('')
+        setGuessedLetter('')
+        setGuessedLetters([])
     }
 
     function handleSubmit(event) {
@@ -53,11 +53,15 @@ export default function App() {
         .map((letter) => guessedLetters.includes(letter.toLowerCase()) ? letter : '_')
         .join(' ');
 
+    const hasWon = randomWord.split('').every(letter => guessedLetters.includes(letter.toLowerCase()))
+
     return (
         <form onSubmit={handleSubmit}>
             <div className="top">
-                <p>{wrongGuesses < 6 ? displayedWord : 'Game Over!'}</p>
-                {wrongGuesses < 6 ? <p>Wrong Guesses: {wrongGuesses}</p> : <button onClick={playAgain}  className="playAgain" >Play Again</button>}
+                <p>{hasWon ? 'You Win!' : wrongGuesses > 5 ? 'You Lose' : displayedWord}</p>
+                {wrongGuesses < 6 && <p>Wrong Guesses: {wrongGuesses}/6</p>}
+                {hasWon && <button onClick={playAgain} type="button"  className="playAgain" >Play Again</button>}
+                {wrongGuesses > 5 && <button onClick={playAgain} type="button"  className="playAgain" >Play Again</button>}
             </div>
             <div className="bottom">
                 <input
@@ -65,8 +69,9 @@ export default function App() {
                     onChange={(event) => setGuessedLetter(event.target.value)}
                     type="text"
                     maxLength={1}
+                    disabled={hasWon || wrongGuesses > 5}
                 />
-                <button type="submit">Submit</button>
+                <button disabled={hasWon || wrongGuesses > 5} type="submit">Submit</button>
             </div>
         </form>
     );
