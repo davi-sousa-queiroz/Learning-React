@@ -1,0 +1,31 @@
+.project-frame {
+    min-height: 100vh;
+}
+
+.back-link {
+    display: inline-block;
+    margin: 1rem 0 0 3rem;
+    color: #526b4d;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-underline-offset: 3px;
+}
+
+.project-frame--hangman {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem;
+    background: #f6f6f1;
+}
+
+.project-frame--hangman .back-link {
+    width: min(100%, 34rem);
+    margin: 0 0 1rem;
+}
+
+@media (max-width: 640px) {
+    .project-frame--dashboard .back-link {
+        margin-left: 1.25rem;
+    }
+}

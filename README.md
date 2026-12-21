@@ -11,6 +11,14 @@ A collection of projects I'm building while learning **React**. This repository 
 | 03 | **GitHub Profile Explorer** | An application that searches for and displays GitHub user profiles. | Hooks, useEffect, Forms, APIs, Async/Await, Loading & Error States |
 | 04 | **ConvertHub** | A multi-page conversion application with currency conversion and other JavaScript-based calculations. | React Router, Navigation, URL Parameters, API Integration, Reusable Components, Application Architecture |
 
+## 🚀 Live Showcase
+
+The project menu and the first two projects are published with GitHub Pages:
+
+- Project menu: <https://davi-sousa-queiroz.github.io/Learning-React/>
+- Personal Dashboard: <https://davi-sousa-queiroz.github.io/Learning-React/01-personal-dashboard/>
+- Hangman: <https://davi-sousa-queiroz.github.io/Learning-React/02-hangman/>
+
 ## 📁 Exercises
 
 The repository also includes an `exercises/` folder containing smaller coding exercises completed while learning React. These exercises are used to practice individual concepts, experiment with React features, and reinforce what I've learned through hands-on practice.

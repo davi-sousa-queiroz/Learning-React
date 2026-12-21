@@ -1,0 +1,230 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    font-family: 'DM Sans', sans-serif;
+    color: #252a28;
+    background: #f6f6f1;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-weight: 400;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+}
+
+a {
+    color: inherit;
+}
+
+.portfolio {
+    width: min(100% - 48px, 1080px);
+    margin: 0 auto;
+}
+
+.portfolio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 0;
+    border-bottom: 1px solid #dedfd7;
+}
+
+.wordmark {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.08em;
+    text-decoration: none;
+}
+
+.wordmark span {
+    color: #777d59;
+}
+
+.header-note,
+.eyebrow {
+    color: #777d59;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.intro {
+    max-width: 690px;
+    padding: clamp(56px, 9vw, 104px) 0 54px;
+}
+
+.eyebrow {
+    margin: 0 0 18px;
+}
+
+.intro h1 {
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(3.2rem, 8vw, 6.25rem);
+    font-weight: 500;
+    letter-spacing: -0.08em;
+    line-height: 0.98;
+}
+
+.intro-copy {
+    max-width: 470px;
+    margin: 24px 0 0;
+    color: #777d76;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.project-card {
+    min-height: 245px;
+    padding: 24px;
+    border: 1px solid #e1e2d9;
+    border-radius: 16px;
+    background: #fffefa;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+a.project-card:hover {
+    transform: translateY(-4px);
+    border-color: #b7bea4;
+    box-shadow: 0 14px 28px rgb(37 42 40 / 8%);
+}
+
+a.project-card:focus-visible {
+    outline: 3px solid #777d59;
+    outline-offset: 4px;
+}
+
+.card-topline,
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.project-number {
+    color: #929786;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.9rem;
+}
+
+.project-status {
+    padding: 6px 9px;
+    border-radius: 999px;
+    background: #f0f1eb;
+    color: #777d76;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.project-status.is-live {
+    background: #e5ecdf;
+    color: #526b4d;
+}
+
+.project-card h2 {
+    margin: 28px 0 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+}
+
+.project-description {
+    max-width: 380px;
+    margin: 0;
+    color: #777d76;
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
+.card-bottom {
+    margin-top: auto;
+    padding-top: 24px;
+}
+
+.concepts {
+    color: #85877d;
+    font-size: 0.76rem;
+}
+
+.card-arrow {
+    color: #526b4d;
+    font-size: 1.2rem;
+}
+
+.is-coming-soon {
+    background: #f0f0ea;
+    color: #72766e;
+}
+
+.portfolio-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 48px 0 26px;
+    padding-top: 18px;
+    border-top: 1px solid #dedfd7;
+    color: #85877d;
+    font-size: 0.8rem;
+}
+
+.portfolio-footer a {
+    text-decoration-color: #b9bcae;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 620px) {
+    .portfolio {
+        width: min(100% - 32px, 520px);
+    }
+
+    .header-note {
+        font-size: 0.62rem;
+    }
+
+    .intro {
+        padding: 64px 0 36px;
+    }
+
+    .projects {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .project-card {
+        min-height: 220px;
+    }
+
+    .portfolio-footer {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
