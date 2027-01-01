@@ -9,4 +9,5 @@ fetch("https://api.github.com/users/torvalds")
   .catch((error) => {
     console.log(error.message);
   });
+
 // Happy new year!! Fri Jan 1, 2027 12:09AM
